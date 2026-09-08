@@ -1,0 +1,2 @@
+obsolete -> pixel 2 (5", 1080x1920, 420dpi)
+Q api lv 29

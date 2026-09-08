@@ -1,0 +1,12 @@
+
+Divida em uma subrede com no mínimo 5 hosts.
+Use a primeira sub-rede e adicione 2 hosts (primeiros endereços)
+Use o último endereço como Gateway
+
+Perguntas:
+a) Qual a máscara de subrede?
+b)  Qual o endereço de rede?
+c) Quais os endereços dos 2 primeiros hosts
+d) Qual o endereço de broadcast?
+e) Quantos hosts são possíveis nessa subrede?
+f) Qual o endereço do Gateway

@@ -1,0 +1,8 @@
+1.DNS
+2.SSH
+3.Telnet
+4.DHCP
+5.Bittorrent
+6.FTP
+7.SMTP
+8.SNMP

@@ -1,0 +1,13 @@
+Dado a sua rede:
+
+Divida-a em 4 sub-redes.
+No Packet Tracer:
+* Adicione 2 máquinas por sub-rede
+* Use o último endereço válido como endereço de Gateway
+
+Compartilhe a tabela e o arquivo do packet tracer.
+A tabela deve conter:
+* Endereços de sub-rede
+* Endereços de host
+* Endereço de broadcast
+* Quantidade de máquinas por sub-rede

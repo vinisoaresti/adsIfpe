@@ -1,0 +1,10 @@
+Feature Driven Development
+SAFe (Scaled Agile Framework)
+Adaptive Software Development
+Dynamic Systems Development Methodology
+Lean
+Six Sigma
+Kanban
+Prince2
+Programação eXtrema
+SPEC Driven Development (usado em sistemas baseados em criação com IA)

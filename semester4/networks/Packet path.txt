@@ -1,0 +1,108 @@
+Packet path
+===================
+
+P1 abre o navegador e digita www.site.com/
+P1 precisa traduzir site.com em um endereço IP, logo P1 utilizará o protocolo DNS (Domain Name System).
+P1 consulta o servidor DNS configurado em sua máquina, e descobre que é o endereço 8.8.8.8.
+
+PC1, na camada de aplicação utilizará o protocolo DNS, realizando uma consulta (querie) perguntando: quem é site.com?
+
+A mensagem é encaminhada para a camada subjacente (camada de transporte). Na camada de transporte, será escolhido o protocolo 
+UDP. No cabeçalho do protocolo serão preenchidas 2 informações (principais)
+- Porta de origem: Identifica a aplicação cliente (dnsutils). Ex: 12345
+- Porta de destino: Identifica a aplicação do servidor (bind). ex: 53.
+
+Após preenchido o segmento, o mesmo é encaminhado para a camada 3 (rede). Na camada de rede, será utilizado o protocolo IP. O cabeçalho IP precisa definir 2 informações (principais):
+- Endereço lógico de origem: 192.168.0.1 /24
+- Endereço lógico de destino: 8.8.8.8 
+
+O pacote é encaminhado para a camada 2 (enlace). Na camada de enlaçe será utilizado o protocolo Ethernet (Porque estamos trabalhando com uma rede cabeada!). Nesta camada, 2 informações (principais) são necessárias:
+
+- Endereço físico da inferface (a.k.a enlace):  aa:aa:aa:aa:aa:aa
+- Endereço físico de destino (da interface do roteador): Eu não sei!
+
+Sei o endereço lógico(192.168.0.254), mas não sei o endereço físico. Protocolo ARP.
+P1 realiza uma consulta ARP (who is 192.168.0.254). O roteador responderá uma resposta ARP com a seguinte informação (bb:bb:bb:bb:bb:bb).
+
+- Endereço físico da inferface (a.k.a enlace):  aa:aa:aa:aa:aa:aa
+- Endereço físico de destino (da interface do roteador): bb:bb:bb:bb:bb.
+
+O quadro será encaminhado para a próxima camada (física). Nessa camada, toda a informação será convertida em pulsos elétricos (5v representando 1, 0v representando 0).
+
+Todo esse processo é denominado Encapsulamento.
+...
+...
+O sinal elétrico chegou no servidor DNS, inicia-se o proceso de desencapsulamento.
+
+O sinal elétrico será convertido a uma estrutura de dados referente ao protocolo da camada 2 (enlace/Ethernet).
+
+Na camada de enlace, o endereço físico de destino será consultado. Se pertencer ao servidor (positivo!), o quadro será encaminhado para a camada superior (camada de rede).
+
+Na camada de rede, o servidor consulta do pacote o endereço de destino. Se positivo (se pertecer a ele), ele encaminha para a camada superior (transporte).
+
+Na camada de transporte, o servidor consulta do segmento a porta de destino (53). Existe alguma aplicação no servidor rodando na porta de destino? SIM!, logo o segmento será encaminhado a camada de aplicação.
+
+Na camada de aplicação, a aplicação DNS (bind) ira verificar a mensagem encaminhada. Qual é a mensagem encaminhada? QUERY (quem é site.com). SITE.COM é 10.20.30.40.
+...
+...
+Agora o P1 sabe quem é o site.com. Inicia-se o processo de requisição de uma web.
+Para requisitar uma página web, na camada de aplicação, utiliza-se o protocolo HTTP com a mensagem GET /index.html
+
+Na camada de transporte, o protocolo utilizado será o TCP. Dentre outras informações (principais)
+porta de origem: 12345
+porta de destino: 80
+
+Na camada de rede...
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
